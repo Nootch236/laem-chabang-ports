@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รวมเว็บไซต์ท่าเรือแหลมฉบัง</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kanit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for search icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <style>
+        /* ใช้ฟอนต์ Kanit เป็นหลัก */
+        body {
+            font-family: 'Kanit', sans-serif;
+        }
+        /* เพิ่มเงาและ transition ให้การ์ดดูมีมิติ */
+        .port-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .port-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        /* Responsive map */
+        .map-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+        }
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                     <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z" />
+                        <path d="M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+                    </svg>
+                    <h1 class="text-2xl font-bold text-gray-800">ท่าเรือแหลมฉบัง</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        <p class="text-lg text-gray-600 mb-6 text-center">
+            ศูนย์กลางข้อมูล, แผนที่, และทางเข้าสู่เว็บไซต์ของผู้ให้บริการท่าเทียบเรือต่างๆ
+        </p>
+
+        <!-- Search Input -->
+        <div class="mb-8 max-w-2xl mx-auto">
+            <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                    <i class="fas fa-search text-gray-400"></i>
+                </span>
+                <input type="text" id="searchInput" placeholder="ค้นหาชื่อท่าเรือ..." class="w-full py-3 pl-10 pr-4 text-gray-700 bg-white border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+        </div>
+        
+        <!-- Map Section -->
+        <div class="mb-10 bg-white p-4 rounded-lg shadow-md">
+            <h2 class="text-2xl font-semibold mb-4 text-center">แผนที่ท่าเรือแหลมฉบัง</h2>
+            <div class="map-container rounded-lg">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31108.62777174115!2d100.8858386187988!3d13.08830189901413!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3102b81a533b53f1%3A0x83824b33533add99!2sLaem%20Chabang%20Port!5e0!3m2!1sen!2sth!4v1662541999275!5m2!1sen!2sth" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+
+
+        <!-- Port Terminals Grid -->
+        <div id="portGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+            <!-- Hutchison Ports Thailand -->
+            <div class="port-card bg-white rounded-lg overflow-hidden shadow-md">
+                <div class="p-6 flex flex-col h-full">
+                    <h2 class="text-xl font-semibold mb-2">Hutchison Ports Thailand</h2>
+                    <p class="text-gray-600 text-sm mb-4 flex-grow">ผู้ให้บริการท่าเทียบเรือ A2,A3, C, และ D</p>
+                    <a href="https://hutchisonports.co.th//" target="_blank" rel="noopener noreferrer" class="mt-auto inline-block bg-blue-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors w-full text-center">
+                        เข้าสู่เว็บไซต์
+                    </a>
+                </div>
+            </div>
+            
+            <!-- TIPS Co., Ltd. -->
+            <div class="port-card bg-white rounded-lg overflow-hidden shadow-md">
+                 <div class="p-6 flex flex-col h-full">
+                    <h2 class="text-xl font-semibold mb-2">TIPS Co., Ltd.</h2>
+                    <p class="text-gray-600 text-sm mb-4 flex-grow">ผู้ให้บริการท่าเทียบเรือ B4</p>
+                    <a href="http://www.tips.co.th/" target="_blank" rel="noopener noreferrer" class="mt-auto inline-block bg-green-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-green-700 transition-colors w-full text-center">
+                        เข้าสู่เว็บไซต์
+                    </a>
+                </div>
+            </div>
+
+            <!-- Laem Chabang International Terminal -->
+            <div class="port-card bg-white rounded-lg overflow-hidden shadow-md">
+                 <div class="p-6 flex flex-col h-full">
+                    <h2 class="text-xl font-semibold mb-2">LCMT</h2>
+                    <p class="text-gray-600 text-sm mb-4 flex-grow">ผู้ให้บริการท่าเทียบเรือ A0,B1</p>
+                    <a href="https://www.lcb1.com/Home/" target="_blank" rel="noopener noreferrer" class="mt-auto inline-block bg-red-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-red-700 transition-colors w-full text-center">
+                        เข้าสู่เว็บไซต์
+                    </a>
+                </div>
+            </div>
+
+            <!-- ESCCO -->
+            <div class="port-card bg-white rounded-lg overflow-hidden shadow-md">
+                 <div class="p-6 flex flex-col h-full">
+                    <h2 class="text-xl font-semibold mb-2">ESCO</h2>
+                    <p class="text-gray-600 text-sm mb-4 flex-grow">ผู้ให้บริการท่าเทียบเรือ B3</p>
+                    <a href="https://www.esco.co.th/" target="_blank" rel="noopener noreferrer" class="mt-auto inline-block bg-teal-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-teal-700 transition-colors w-full text-center">
+                        เข้าสู่เว็บไซต์
+                    </a>
+                </div>
+            </div>
+
+            <!-- Kerry Siam Seaport -->
+            <div class="port-card bg-white rounded-lg overflow-hidden shadow-md">
+                 <div class="p-6 flex flex-col h-full">
+                    <h2 class="text-xl font-semibold mb-2">Kerry Siam Seaport</h2>
+                    <p class="text-gray-600 text-sm mb-4 flex-grow">ผู้ให้บริการท่าเทียบเรือ KERRY</p>
+                    <a href="https://th.kex-express.com/th/home/" target="_blank" rel="noopener noreferrer" class="mt-auto inline-block bg-purple-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors w-full text-center">
+                        เข้าสู่เว็บไซต์
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Laem Chabang Port Authority -->
+            <div class="port-card bg-white rounded-lg overflow-hidden shadow-md">
+                 <div class="p-6 flex flex-col h-full">
+                    <h2 class="text-xl font-semibold mb-2">SCGJWD</h2>
+                    <p class="text-gray-600 text-sm mb-4 flex-grow">ผู้ให้บริการท่าเทียบเรือ JWD</p>
+                    <a href="https://www.dg-net.org//" target="_blank" rel="noopener noreferrer" class="mt-auto inline-block bg-gray-700 text-white font-semibold px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors w-full text-center">
+                        เข้าสู่เว็บไซต์
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        <div id="noResults" class="hidden text-center text-gray-500 mt-8">
+            <p class="text-xl">ไม่พบท่าเรือที่ค้นหา</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-8 py-4">
+        <div class="container mx-auto px-6 text-center text-gray-500 text-sm">
+            <p>&copy; 2024 Laem Chabang Port Directory. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const portGrid = document.getElementById('portGrid');
+        const portCards = portGrid.getElementsByClassName('port-card');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('keyup', function(event) {
+            const searchTerm = event.target.value.toLowerCase();
+            let found = 0;
+
+            for (let i = 0; i < portCards.length; i++) {
+                const card = portCards[i];
+                const title = card.querySelector('h2').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = '';
+                    found++;
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+            
+            if (found > 0) {
+                noResults.classList.add('hidden');
+            } else {
+                noResults.classList.remove('hidden');
+            }
+        });
+    </script>
+
+</body>
+</html>
